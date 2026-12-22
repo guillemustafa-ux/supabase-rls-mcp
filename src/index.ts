@@ -10,8 +10,9 @@ Tools:
 - get_rls_self_check: the published read-only SQL that lists risky Row Level Security shapes (C01-C07), with how to run it in your own project.
 - explain_checks: what each check id means, how to test it, and its limits.
 
-No keys, database URLs or query results are sent to this server.
+No tool takes a Supabase key, a database URL or query results; explain_checks takes only check ids.
 Source and docs: https://github.com/guillemustafa-ux/supabase-rls-mcp
+Privacy: https://github.com/guillemustafa-ux/supabase-rls-mcp/blob/main/PRIVACY.md
 `;
 
 export default {

@@ -19,7 +19,7 @@ const fail = (text: string): ToolResult => ({ content: [{ type: "text", text }],
 const sourceUrl = `${SELF_CHECK_SOURCE.repo}/blob/${SELF_CHECK_SOURCE.commit}/${SELF_CHECK_SOURCE.path}`;
 
 export const HOW_TO_RUN = [
-	"Run it in your own Supabase project. Nothing is sent to this server.",
+	"Run it in your own Supabase project. No tool of this server takes its results: explain_checks takes only check_id values.",
 	"Option 1, SQL Editor: Supabase Dashboard > SQL Editor > New query > paste the whole SQL > Run.",
 	"Option 2, the official Supabase MCP server, if you already connected it: run the SQL with its execute_sql tool, preferably on a server URL with read_only=true (queries then run as a read-only Postgres user), and keep manual approval of tool calls on. Supabase documents that server for the project's developers, not for their end users.",
 	"If your Data API exposes schemas other than public, add one row per schema to the first CTE before running, e.g. values ('public'::name), ('api'::name).",
@@ -36,7 +36,7 @@ export function createServer(): McpServer {
 			title: "Get the Supabase RLS self-check SQL",
 			description:
 				"Returns a read-only SQL script that lists the Row Level Security shapes most often behind Supabase data leaks (checks C01-C07), with instructions to run it in the user's own project. " +
-				"Takes no input and receives no data: the user runs the SQL in their own SQL Editor or database tool.",
+				"Takes no input: the user runs the SQL in their own SQL Editor or database tool.",
 			inputSchema: z.object({}),
 			annotations: { readOnlyHint: true, openWorldHint: false },
 		},
