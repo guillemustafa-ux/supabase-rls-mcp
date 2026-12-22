@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.guillemustafa-ux/supabase-rls-mcp",
+  "title": "Supabase RLS self-check",
+  "description": "Gives Claude the Supabase RLS self-check SQL to run in your own project, and explains each check.",
+  "repository": { "url": "https://github.com/guillemustafa-ux/supabase-rls-mcp", "source": "github" },
+  "version": "0.1.0",
+  "remotes": [ { "type": "streamable-http", "url": "https://supabase-rls-mcp.guille-mustafa.workers.dev/mcp" } ]
+}
