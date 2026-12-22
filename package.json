@@ -1,0 +1,25 @@
+{
+	"name": "supabase-rls-mcp",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "wrangler dev",
+		"deploy": "wrangler deploy",
+		"sync-sql": "node scripts/sync-sql.mjs",
+		"check-sql": "node scripts/sync-sql.mjs --check",
+		"type-check": "tsc --noEmit",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/server": "2.3.1",
+		"agents": "^0.29.0",
+		"zod": "^4.4.3"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.20251201.0",
+		"@modelcontextprotocol/client": "^2.3.1",
+		"typescript": "6.0.3",
+		"vitest": "^3.2.4",
+		"wrangler": "^4.105.0"
+	}
+}
