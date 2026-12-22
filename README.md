@@ -1,8 +1,8 @@
 # Supabase RLS self-check MCP
 
-A free, read-only MCP server that lets Claude (or any MCP client) run the
+A free, read-only MCP server that gives Claude (or any MCP client) the
 [Supabase RLS self-check](https://github.com/guillemustafa-ux/supabase-rls-proof/tree/main/self-check)
-on your own project and explain what it finds.
+SQL for you to run in your own project, and explains each check.
 
 The self-check is one `SELECT` over the Postgres system catalog. It lists the
 Row Level Security shapes most often behind real Supabase data leaks (checks
@@ -21,13 +21,15 @@ The directory listings come next.
     what it detects, how severity is set, whether the Security Advisor already
     flags it, why it matters, a behavioural test that confirms or rules it out,
     and its limits.
-- **No sign-in, no keys, no data.** The server never asks for a Supabase key,
-  a database URL or a schema dump, and no tool accepts result rows, object
-  names or policy text. You run the SQL in your own SQL Editor (or through the
-  official Supabase MCP server, ideally with `read_only=true`), and the
-  findings stay with you.
-- **Stateless.** One Cloudflare Worker with no storage. Requests appear only in
-  Cloudflare's standard request logs.
+- **No sign-in, no keys, no project data.** The server never asks for a
+  Supabase key, a database URL or a schema dump, and no tool has a parameter
+  for result rows, object names or policy text. You run the SQL in your own SQL
+  Editor (or through the official Supabase MCP server, ideally with
+  `read_only=true`), and the only part of the result a tool takes is the check
+  ids you ask about.
+- **Stateless.** One Cloudflare Worker with no storage. Cloudflare Workers Logs
+  keeps each request's URL, method and headers (not its body, so not your tool
+  arguments) for up to 7 days. Details in [PRIVACY.md](PRIVACY.md).
 
 ## How to read the result
 
@@ -46,8 +48,19 @@ Add this URL as a remote MCP server (Streamable HTTP, no authentication):
 https://supabase-rls-mcp.guille-mustafa.workers.dev/mcp
 ```
 
-In claude.ai: Settings > Connectors > Add custom connector, paste the URL and
-leave the OAuth fields empty.
+In claude.ai: open your connectors, choose Add > Add custom connector, paste the
+URL and keep the sign-in method it detects ("No sign-in"). Then, in a chat with
+the connector on, ask Claude for the Supabase RLS self-check.
+
+Example prompts:
+
+- "Give me the Supabase RLS self-check and tell me how to run it in my project."
+- "I ran the self-check and got C05 and C06. Explain both and how to test them."
+- "What does C02 detect, and does Supabase's Security Advisor already flag it?"
+
+If the tools do not appear, check that the URL ends in `/mcp` and that the
+connector is turned on for the chat. Opening the URL in a browser returns
+`Method not allowed`, which is expected: MCP clients send POST requests.
 
 ## Develop
 
@@ -72,6 +85,13 @@ with `git show <commit>:<path>` so line endings never change the hash.
 - The "Test it" lines are suggestions for a behavioural test, not a test
   suite. The suite that actually proves tenant isolation is in
   [supabase-rls-proof](https://github.com/guillemustafa-ux/supabase-rls-proof).
+
+## Support, security and privacy
+
+- **Support:** open an issue in
+  [this repository](https://github.com/guillemustafa-ux/supabase-rls-mcp/issues).
+- **Security:** report privately as described in [SECURITY.md](SECURITY.md).
+- **Privacy:** what is and is not recorded is in [PRIVACY.md](PRIVACY.md).
 
 ## Want the isolation proven, not just the shapes listed?
 
