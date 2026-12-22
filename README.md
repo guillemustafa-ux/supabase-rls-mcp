@@ -8,8 +8,8 @@ The self-check is one `SELECT` over the Postgres system catalog. It lists the
 Row Level Security shapes most often behind real Supabase data leaks (checks
 C01 to C07), including several that Supabase's Security Advisor does not flag.
 
-**Status: not deployed yet.** The code and tests are done; the public endpoint
-and the directory listings come next.
+**Status: live** at `https://supabase-rls-mcp.guille-mustafa.workers.dev/mcp`.
+The directory listings come next.
 
 ## What it does, and what it never does
 
@@ -40,9 +40,14 @@ From the self-check README, and repeated by the tools:
 
 ## Connect it
 
-Once deployed, add `https://<worker-host>/mcp` as a remote MCP server
-(Streamable HTTP, no authentication). In claude.ai: Settings > Connectors >
-Add custom connector.
+Add this URL as a remote MCP server (Streamable HTTP, no authentication):
+
+```
+https://supabase-rls-mcp.guille-mustafa.workers.dev/mcp
+```
+
+In claude.ai: Settings > Connectors > Add custom connector, paste the URL and
+leave the OAuth fields empty.
 
 ## Develop
 
@@ -52,6 +57,7 @@ npm test             # 11 tests: tool surface, pinned SQL, explanations, no prom
 npm run type-check
 npm run check-sql    # compares src/self-check-sql.ts with the source repo at the pinned commit
 npm run dev          # local Worker on http://localhost:8787/mcp
+node scripts/smoke-live.mjs https://<worker-host>   # checks a deployed endpoint through a real MCP client
 ```
 
 `npm run sync-sql` regenerates `src/self-check-sql.ts` from a sibling checkout
