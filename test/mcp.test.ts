@@ -43,6 +43,7 @@ describe("tool surface (S4, S6)", () => {
 			expect(t.annotations?.readOnlyHint).toBe(true);
 			expect(t.annotations?.destructiveHint).not.toBe(true);
 			expect(t.title).toBeTruthy();
+			expect(t.annotations?.title).toBe(t.title);
 			expect(t.name.length).toBeLessThanOrEqual(64);
 		}
 	});

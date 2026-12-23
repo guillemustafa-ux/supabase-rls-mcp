@@ -38,7 +38,7 @@ export function createServer(): McpServer {
 				"Returns a read-only SQL script that lists risky Supabase Row Level Security shapes (checks C01-C07), with instructions to run it in the user's own project. " +
 				"Takes no input: the user runs the SQL in their own SQL Editor or database tool.",
 			inputSchema: z.object({}),
-			annotations: { readOnlyHint: true, openWorldHint: false },
+			annotations: { title: "Get the Supabase RLS self-check SQL", readOnlyHint: true, openWorldHint: false },
 		},
 		async () => {
 			const text = [
@@ -78,7 +78,7 @@ export function createServer(): McpServer {
 					.max(14)
 					.describe("The check ids to explain."),
 			}),
-			annotations: { readOnlyHint: true, openWorldHint: false },
+			annotations: { title: "Explain self-check findings", readOnlyHint: true, openWorldHint: false },
 		},
 		async ({ check_ids }) => {
 			const unknown = check_ids.filter((raw) => normalizeCheckId(raw) === null);

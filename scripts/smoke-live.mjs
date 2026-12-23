@@ -39,6 +39,7 @@ const { tools } = await client.listTools();
 const names = tools.map((t) => t.name).sort();
 check("exactly the two expected tools", names.join(",") === "explain_checks,get_rls_self_check", names.join(","));
 check("every tool is read-only", tools.every((t) => t.annotations?.readOnlyHint === true));
+check("every tool has annotations.title", tools.every((t) => typeof t.annotations?.title === "string" && t.annotations.title.length > 0));
 
 const sqlResult = await client.callTool({ name: "get_rls_self_check", arguments: {} });
 const sql = sqlResult.structuredContent?.sql ?? "";
