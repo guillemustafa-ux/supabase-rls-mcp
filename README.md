@@ -4,9 +4,9 @@ A free, read-only MCP server that gives Claude (or any MCP client) the
 [Supabase RLS self-check](https://github.com/guillemustafa-ux/supabase-rls-proof/tree/main/self-check)
 SQL for you to run in your own project, and explains each check.
 
-The self-check is one `SELECT` over the Postgres system catalog. It lists the
-Row Level Security shapes most often behind real Supabase data leaks (checks
-C01 to C07), including several that Supabase's Security Advisor does not flag.
+The self-check is one `SELECT` over the Postgres system catalog. It lists risky
+Row Level Security shapes (checks C01 to C07), including several that
+Supabase's Security Advisor does not flag.
 
 **Status: live** at `https://supabase-rls-mcp.guille-mustafa.workers.dev/mcp`.
 The directory listings come next.
@@ -93,13 +93,8 @@ with `git show <commit>:<path>` so line endings never change the hash.
 - **Security:** report privately as described in [SECURITY.md](SECURITY.md).
 - **Privacy:** what is and is not recorded is in [PRIVACY.md](PRIVACY.md).
 
-## Want the isolation proven, not just the shapes listed?
-
-The behavioural tenant-isolation test (real signed-in users, PASS or HOLD
-verdict, fixes as an SQL file) is a fixed-price service on Upwork:
-[Tenant isolation test of your Supabase RLS](https://www.upwork.com/services/product/development-it-a-tenant-isolation-test-of-your-supabase-rls-with-a-pass-or-hold-verdict-2131957839988033336).
-The connector itself never mentions it.
-
 ## About
 
-Built by Guillermo Mustafa with Claude Code. MIT license.
+Built by Guillermo Mustafa with Claude Code. MIT license. Independent project,
+not affiliated with or endorsed by Supabase. More work by the author:
+[github.com/guillemustafa-ux](https://github.com/guillemustafa-ux).

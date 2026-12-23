@@ -35,7 +35,7 @@ export function createServer(): McpServer {
 		{
 			title: "Get the Supabase RLS self-check SQL",
 			description:
-				"Returns a read-only SQL script that lists the Row Level Security shapes most often behind Supabase data leaks (checks C01-C07), with instructions to run it in the user's own project. " +
+				"Returns a read-only SQL script that lists risky Supabase Row Level Security shapes (checks C01-C07), with instructions to run it in the user's own project. " +
 				"Takes no input: the user runs the SQL in their own SQL Editor or database tool.",
 			inputSchema: z.object({}),
 			annotations: { readOnlyHint: true, openWorldHint: false },
