@@ -62,7 +62,10 @@ describe("get_rls_self_check (S3)", () => {
 		const { call } = await connect();
 		const r = await call("get_rls_self_check");
 		expect(r.isError).toBeFalsy();
-		expect(r.structuredContent?.sql).toBe(SELF_CHECK_SQL);
+		expect(r.structuredContent?.sql).toBeUndefined();
+		expect(text(r).split(SELF_CHECK_SQL)).toHaveLength(2);
+		expect(text(r).endsWith(`\nSQL:\n${SELF_CHECK_SQL}`)).toBe(true);
+		expect(JSON.stringify(r).length).toBeLessThan(1.5 * SELF_CHECK_SQL.length);
 		expect(createHash("sha256").update(SELF_CHECK_SQL, "utf8").digest("hex")).toBe(SELF_CHECK_SOURCE.sha256);
 		expect(text(r)).toContain(SELF_CHECK_SOURCE.commit);
 		expect(text(r)).toContain(SELF_CHECK_SOURCE.sha256);

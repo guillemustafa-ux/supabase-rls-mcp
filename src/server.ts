@@ -55,7 +55,6 @@ export function createServer(): McpServer {
 				SELF_CHECK_SQL,
 			].join("\n");
 			return ok(text, {
-				sql: SELF_CHECK_SQL,
 				source: { ...SELF_CHECK_SOURCE, url: sourceUrl },
 				how_to_run: HOW_TO_RUN,
 				result_columns: ["check_id", "severity", "object", "detail", "why", "advisor_overlap"],

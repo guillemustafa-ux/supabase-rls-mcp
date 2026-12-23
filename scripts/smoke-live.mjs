@@ -42,10 +42,13 @@ check("every tool is read-only", tools.every((t) => t.annotations?.readOnlyHint 
 check("every tool has annotations.title", tools.every((t) => typeof t.annotations?.title === "string" && t.annotations.title.length > 0));
 
 const sqlResult = await client.callTool({ name: "get_rls_self_check", arguments: {} });
-const sql = sqlResult.structuredContent?.sql ?? "";
+const sqlText = text(sqlResult);
+const marker = "\nSQL:\n";
+const sql = sqlText.includes(marker) ? sqlText.slice(sqlText.indexOf(marker) + marker.length) : "";
 const served = createHash("sha256").update(sql, "utf8").digest("hex");
 check("get_rls_self_check succeeds", !sqlResult.isError);
 check("served SQL hashes to the pinned sha256", served === pinned, served);
+check("the SQL is served once, not also in structuredContent", sqlResult.structuredContent?.sql === undefined && sqlText.split(sql).length === 2);
 check("declared sha256 matches the pinned one", sqlResult.structuredContent?.source?.sha256 === pinned);
 
 const explained = await client.callTool({ name: "explain_checks", arguments: { check_ids: ["c01", "C07"] } });
